@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "IXGBEVF" "7" "September 28, 2026" "" "Linux ixgbevf README"
+.TH "IXGBEVF" "7" "December 07, 2026" "" "Linux ixgbevf README"
 .SH NAME
 ixgbevf \- ixgbevf Linux* Virtual Function (VF) Driver for Intel(R) Ethernet Network Connection
 .SS In This Page
@@ -89,12 +89,12 @@ kernel.org kernel.
 .sp
 See the \(dqIntel(R) Ethernet Adapters and Devices User Guide\(dq for additional
 information on features. It is available on the Intel website at
-\fI\%https://cdrdv2.intel.com/v1/dl/getContent/705831\fP\&.
+\X'tty: link https://cdrdv2.intel.com/v1/dl/getContent/705831'\fI\%https://cdrdv2.intel.com/v1/dl/getContent/705831\fP\X'tty: link'\&.
 .SH IDENTIFYING YOUR ADAPTER
 .sp
 For information on how to identify your adapter and for the latest Intel
 network drivers, refer to the Intel Support website at
-\fI\%https://www.intel.com/support\fP\&.
+\X'tty: link https://www.intel.com/support'\fI\%https://www.intel.com/support\fP\X'tty: link'\&.
 .SH BUILDING AND INSTALLATION
 .SS How to Manually Build the Driver
 .INDENT 0.0
@@ -107,11 +107,9 @@ driver tar file:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tar zxf ixgbevf\-<x.x.x>.tar.gz
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 3. 3
@@ -120,11 +118,9 @@ for the driver tar:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cd ixgbevf\-<x.x.x>/src/
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 4. 3
@@ -132,11 +128,9 @@ Compile the driver module:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 make install
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -144,11 +138,9 @@ The binary will be installed as:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 /lib/modules/<KERNEL VER>/updates/drivers/net/ethernet/intel/ixgbevf/ixgbevf.ko
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -161,12 +153,10 @@ To check the version of the driver and then load it:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modinfo ixgbevf
 modprobe ixgbevf
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -175,11 +165,9 @@ kernel before loading the new module:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rmmod ixgbevf; modprobe ixgbevf
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 6. 3
@@ -188,11 +176,9 @@ Assign an IP address to the interface by entering the following, where
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip address add <IP_address>/<netmask bits> dev <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 7. 3
@@ -202,11 +188,9 @@ that is being tested:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ping <IP_address>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -223,11 +207,9 @@ For Red Hat distributions:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dracut \-\-force
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -235,11 +217,9 @@ For Ubuntu:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 update\-initramfs \-u
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -259,11 +239,9 @@ driver tar file:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rpmbuild \-tb ixbevf\-<x.x.x>.tar.gz
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -282,11 +260,9 @@ following commands, where \fBRPM\fP is the location of the RPM file:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rpm \-Uvh <RPM>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -294,11 +270,9 @@ or:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dnf/yum localinstall <RPM>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -326,11 +300,9 @@ line with the following syntax:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modprobe ixgbevf [<option>=<VAL1>,<VAL2>,...]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -340,11 +312,9 @@ For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modprobe ixgbevf InterruptThrottleRate=16000,16000
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .INDENT 0.0
@@ -368,11 +338,9 @@ Use ethtool to control \fBInterruptThrottleRate\fP:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-C <ethX> rx\-usecs N
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -433,13 +401,11 @@ following to \fBmodules.conf\fP or \fB/etc/modprobe.conf\fP:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 alias eth0 ixgbevf
 alias eth1 ixgbevf
 options ixgbevf IntMode=2,1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Viewing Link Messages
@@ -450,11 +416,9 @@ your console, set dmesg to eight by entering the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dmesg \-n 8
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -469,7 +433,7 @@ This setting is not saved across reboots.
 The driver utilizes the ethtool interface for driver configuration and
 diagnostics, as well as displaying statistical information. The latest ethtool
 version is required for this functionality. Download it at
-\fI\%https://kernel.org/pub/software/network/ethtool/\fP\&.
+\X'tty: link https://kernel.org/pub/software/network/ethtool/'\fI\%https://kernel.org/pub/software/network/ethtool/\fP\X'tty: link'\&.
 .SS MACVLAN
 .sp
 This driver supports MACVLAN. Kernel support for MACVLAN can be tested by
@@ -477,11 +441,9 @@ checking if the MACVLAN driver is loaded. To check this, run:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 lsmod | grep macvlan
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -489,11 +451,9 @@ To load the MACVLAN driver, run:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modprobe macvlan
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -507,7 +467,7 @@ inherit the MAC address of the underlying PF (Physical Function) device.
 .SS NAPI
 .sp
 This driver supports NAPI (Rx polling mode). For more information on NAPI, see
-\fI\%https://docs.kernel.org/networking/napi.html\fP\&.
+\X'tty: link https://docs.kernel.org/networking/napi.html'\fI\%https://docs.kernel.org/networking/napi.html\fP\X'tty: link'\&.
 .SH KNOWN ISSUES/TROUBLESHOOTING
 .SS Software Issues
 .sp
@@ -520,11 +480,9 @@ may occur:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 Linux kernel source not configured \- missing version.h
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -533,11 +491,9 @@ tree and entering:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 make include/linux/version.h
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS MAC address of Virtual Function changes unexpectedly
@@ -576,11 +532,9 @@ entering the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 1 > /proc/sys/net/ipv4/conf/all/arp_filter
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -595,11 +549,9 @@ can be made permanent by adding the following line to the file
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 net.ipv4.conf.all.arp_filter = 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -615,11 +567,9 @@ command:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 make CFLAGS_EXTRA=\-DAX_RELEASE_CODE=1 install
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Rx page allocation errors
@@ -638,14 +588,14 @@ no longer active. Do this by shutting down all VMs and unloading the VF driver.
 .SH SUPPORT
 .sp
 For general information, go to the Intel support website at
-\fI\%https://www.intel.com/support/\fP
+\X'tty: link https://www.intel.com/support/'\fI\%https://www.intel.com/support/\fP\X'tty: link'
 .sp
 or the Intel Ethernet Linux project hosted by GitHub at
-\fI\%https://github.com/intel/ethernet\-linux\-ixgbevf\fP
+\X'tty: link https://github.com/intel/ethernet-linux-ixgbevf'\fI\%https://github.com/intel/ethernet\-linux\-ixgbevf\fP\X'tty: link'
 .sp
 If an issue is identified with the released source code on a supported kernel
 with a supported adapter, contact Intel Customer Support at
-\fI\%https://www.intel.com/content/www/us/en/support/products/36773/ethernet\-products.html\fP
+\X'tty: link https://www.intel.com/content/www/us/en/support/products/36773/ethernet-products.html'\fI\%https://www.intel.com/content/www/us/en/support/products/36773/ethernet\-products.html\fP\X'tty: link'
 .SH LICENSE
 .sp
 This program is free software; you can redistribute it and/or modify it under
