@@ -38,7 +38,7 @@
 
 #endif /* HAVE_XDP_SUPPORT */
 
-#define DRV_VERSION __stringify(5.3.87)
+#define DRV_VERSION __stringify(5.3.91)
 #define DRV_SUMMARY __stringify(Intel(R) 10GbE PCI Express Virtual Function Driver)
 const char ixgbevf_driver_version[] = DRV_VERSION;
 char ixgbevf_driver_name[] = "ixgbevf";
@@ -4225,6 +4225,15 @@ static void ixgbevf_watchdog_link_is_down(struct ixgbevf_adapter *adapter)
 }
 
 /**
+ * ixgbevf_log_hw_reset - log that a hardware reset has been detected
+ * @pdev: pointer to the PCI device structure
+ **/
+static void ixgbevf_log_hw_reset(struct pci_dev *pdev)
+{
+	dev_err(&pdev->dev, "Hardware reset detected\n");
+}
+
+/**
  * ixgbevf_watchdog_subtask - worker thread to bring link up
  * @adapter: pointer to the device adapter structure
  **/
@@ -5385,6 +5394,8 @@ static int ixgbevf_suspend(struct pci_dev *pdev, pm_message_t __maybe_unused sta
 	int retval = 0;
 #endif
 
+	dev_info(&pdev->dev, "Suspending VF\n");
+
 	rtnl_lock();
 	netif_device_detach(netdev);
 
@@ -6293,8 +6304,10 @@ static void ixgbevf_io_resume(struct pci_dev *pdev)
  */
 static void ixgbevf_io_reset_notify(struct pci_dev *pdev, bool prepare)
 {
-	if (prepare)
+	if (prepare) {
+		ixgbevf_log_hw_reset(pdev);
 		ixgbevf_suspend(pdev, PMSG_SUSPEND);
+	}
 #ifdef CONFIG_PM
 	else
 		ixgbevf_resume(pdev);
@@ -6305,6 +6318,7 @@ static void ixgbevf_io_reset_notify(struct pci_dev *pdev, bool prepare)
 #ifdef HAVE_PCI_ERROR_HANDLER_RESET_PREPARE
 static void pci_io_reset_prepare(struct pci_dev *pdev)
 {
+	ixgbevf_log_hw_reset(pdev);
 	ixgbevf_suspend(pdev, PMSG_SUSPEND);
 }
 
